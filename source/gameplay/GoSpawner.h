@@ -1,5 +1,6 @@
 #pragma once
 #include "motor/gameobject.h"
+#include "motor/FilledRectangle.h"
 
 namespace exemple {
 

@@ -1,5 +1,4 @@
-/*
-* #pragma once
+#pragma once
 
 #include <string>
 
@@ -26,4 +25,3 @@ namespace motoret
 		virtual ~FilledRectangle() = default;
 	};
 }
- */

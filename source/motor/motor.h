@@ -48,6 +48,6 @@ namespace motoret
 
 		//GFX
 		void DrawFilledRectangle(const SDL_Color& color, const SDL_FRect* rect);
-		//void DrawSprite(const SDL_Texture* texture, const SDL_FRect* rect, const SDL_FRect* subSection = nullptr);
+		void DrawSprite(const SDL_Texture* texture, const SDL_FRect* rect, const SDL_FRect* subSection = nullptr);
 	};
 }
