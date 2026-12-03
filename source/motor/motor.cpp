@@ -266,8 +266,13 @@ float Motoret::GetDeltaTime() const
 }
 
 // Pintar 
-void Motoret::DrawFilledRectangle(const SDL_Color& color, const SDL_FRect* rect)
-{
+void Motoret::DrawFilledRectangle(const SDL_Color& color, const SDL_FRect* rect){
+
     SDL_SetRenderDrawColor(_renderer, color.r, color.g, color.b, color.a);
     SDL_RenderFillRect(_renderer, rect);
+}
+
+void Motoret::DrawSprite(const SDL_Texture* texture, const SDL_FRect* rect, const SDL_FRect* subSection)
+{
+    SDL_RenderTexture(_renderer, const_cast<SDL_Texture*>(texture), subSection, rect);
 }
