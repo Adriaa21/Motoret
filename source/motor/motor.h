@@ -45,6 +45,7 @@ namespace motoret
 
 		void AddGameObject(GameObject* gameObject);
 		GameObject* RemoveGameObject(GameObject* gameObject);
+		SDL_Texture* LoadTesture(const char* path);
 
 		//GFX
 		void DrawFilledRectangle(const SDL_Color& color, const SDL_FRect* rect);

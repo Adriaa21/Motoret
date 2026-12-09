@@ -276,3 +276,9 @@ void Motoret::DrawSprite(const SDL_Texture* texture, const SDL_FRect* rect, cons
 {
     SDL_RenderTexture(_renderer, const_cast<SDL_Texture*>(texture), subSection, rect);
 }
+
+SDL_Texture* Motoret::LoadTesture(const char* path)
+{
+    SDL_Texture* texture = IMG_LoadTexture(_renderer, path);
+    return texture;
+}

@@ -10,11 +10,13 @@ GoSpawner::GoSpawner(std:: string id, float spawnTime)
 	: motoret::GameObject(id)
 	, spawnTime(spawnTime)
 	, currentTime(0)
-	, rectangle{ 100, 100, 150, 200 }
+	, rectangle{ 100, 100, 400, 200 }
+	, rectangle2{ 300, 500, 300, 400 }
 	, color{ 0, 0, 255, 255 }
-
+	, texture(nullptr)
+	   
 {
-
+	texture = Motoret::GetInstance().LoadTesture("source/img/mondongo.jpg");
 }
  
 void GoSpawner::Update() {
@@ -38,4 +40,6 @@ void GoSpawner::RenderimGui() {
 void GoSpawner::Render() {
 
 	motoret::Motoret::GetInstance().DrawFilledRectangle(color, &rectangle);
+	motoret::Motoret::GetInstance().DrawFilledRectangle(color, &rectangle2);
+	motoret::Motoret::GetInstance().DrawSprite(texture, &rectangle);
 }

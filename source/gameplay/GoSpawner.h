@@ -11,7 +11,9 @@ namespace exemple {
 	class GoSpawner : public motoret::GameObject {
 		float spawnTime, currentTime;
 		SDL_FRect rectangle;
+		SDL_FRect rectangle2;
 		SDL_Color color;
+		SDL_Texture* texture;
 
 	public:
 		GoSpawner(std::string id, float spawnTime);
