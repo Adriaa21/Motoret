@@ -13,6 +13,7 @@ namespace exemple {
 		SDL_FRect rectangle;
 		SDL_FRect rectangle2;
 		SDL_Color color;
+		SDL_Color color2;
 		SDL_Texture* texture;
 		bool mostrar;
 
@@ -27,8 +28,8 @@ namespace exemple {
 		
 
 
-		//virtual bool IsCollidingWith(GameObject* other) override;
-		//virtual bool IsCollidingWith(SDL_FRect& other) override;
-		//virtual void HasCollidingWith(GameObject* other) override;
+		virtual bool IsCollidingWith(GameObject* other) override;
+		virtual bool IsCollidingWith(SDL_FRect& other) override;
+		virtual void HasCollidingWith(GameObject* other) override;
 	};
 }

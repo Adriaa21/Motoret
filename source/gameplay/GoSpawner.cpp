@@ -14,6 +14,7 @@ GoSpawner::GoSpawner(std:: string id, float spawnTime)
 	, rectangle{ 100, 100, 400, 200 }
 	, rectangle2{ 300, 500, 300, 400}
 	, color{ 0, 0, 255, 255 }
+	, color2{ 0, 0, 100, 100 }
 	, texture(nullptr)
 	   
 {
@@ -61,6 +62,7 @@ void GoSpawner::Update() {
 	}
 	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_R)) {
 		rectangle.h -= 100 * Motoret::GetInstance().GetDeltaTime();
+		
 	}
 }
 
@@ -78,6 +80,8 @@ void GoSpawner::Render() {
 
 	//motoret::Motoret::GetInstance().DrawFilledRectangle(color, &rectangle2);
 	motoret::Motoret::GetInstance().DrawSprite(texture, &rectangle2);
+	motoret::Motoret::GetInstance().DrawFilledRectangle(color2, &rectangle);
+
 
 
 	if (mostrar == true) {
@@ -88,7 +92,7 @@ void GoSpawner::Render() {
 
 //Physics
 
-/*
+
 
 bool GoSpawner::IsCollidingWith(GameObject* other)
 {
@@ -107,6 +111,6 @@ bool GoSpawner::IsCollidingWith(SDL_FRect& other)
 void GoSpawner::HasCollidingWith(GameObject* other)
 {
 	SDL_Log("%s ha xocat amb %s", GetID().c_str(), other->GetID().c_str());
+	SDL_Log(" ha xocat amb");
 }
 
-*/

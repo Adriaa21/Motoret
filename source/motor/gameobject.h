@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <SDL3/SDL.h>
 
 namespace motoret
 {
@@ -26,13 +27,12 @@ namespace motoret
 
 		//Physics
 		
-		// GameObject, GoSpawner.h, GoSpawner.cpp, motor.cpp
 
 
 
-		//virtual bool IsCollidingWith(GameObject* other) { return false; }
-		//virtual bool IsCollidingWith(SDL_FRect& other) { return false; }
-		//virtual void HasCollidingWith(GameObject* other) { }
+		virtual bool IsCollidingWith(GameObject* other) { return false; }
+		virtual bool IsCollidingWith(SDL_FRect& other) { return false; }
+		virtual void HasCollidingWith(GameObject* other) { }
 	};
 }
 
