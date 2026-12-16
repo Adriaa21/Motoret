@@ -10,13 +10,14 @@ GoSpawner::GoSpawner(std:: string id, float spawnTime)
 	: motoret::GameObject(id)
 	, spawnTime(spawnTime)
 	, currentTime(0)
+	, mostrar(false)
 	, rectangle{ 100, 100, 400, 200 }
-	, rectangle2{ 300, 500, 300, 400 }
+	, rectangle2{ 300, 500, 300, 400}
 	, color{ 0, 0, 255, 255 }
 	, texture(nullptr)
 	   
 {
-	texture = Motoret::GetInstance().LoadTesture("source/img/mondongo.jpg");
+	texture = Motoret::GetInstance().LoadTesture("source/img/img.png");
 }
  
 void GoSpawner::Update() {
@@ -25,6 +26,13 @@ void GoSpawner::Update() {
 		currentTime = 0;
 		GoDestructor* Prueba1 = new GoDestructor("destructor", 5);
 		Motoret::GetInstance().AddGameObject(Prueba1);
+	}
+	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_SPACE)) {
+		GoDestructor* Prueba1 = new GoDestructor("destructor", 8);
+		Motoret::GetInstance().AddGameObject(Prueba1);
+	}
+	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_F)) {
+		mostrar = !mostrar;
 	}
 }
 
@@ -39,7 +47,18 @@ void GoSpawner::RenderimGui() {
 
 void GoSpawner::Render() {
 
-	motoret::Motoret::GetInstance().DrawFilledRectangle(color, &rectangle);
+	//bool mostrar(false);
 	motoret::Motoret::GetInstance().DrawFilledRectangle(color, &rectangle2);
-	motoret::Motoret::GetInstance().DrawSprite(texture, &rectangle);
+	//motoret::Motoret::GetInstance().DrawSprite(texture, &rectangle);
+
+
+	//Revisar luego
+	/*
+		if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_F)) {
+		mostrar = !mostrar;
+		}
+	*/
+	if (mostrar == true) {
+		motoret::Motoret::GetInstance().DrawFilledRectangle(color, &rectangle);
+	}
 }

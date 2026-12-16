@@ -151,6 +151,7 @@ void Motoret::Run()
         // Generally you may always pass all inputs to dear imgui, and hide them from your application based on those two flags.
         // [If using SDL_MAIN_USE_CALLBACKS: call ImGui_ImplSDL3_ProcessEvent() from your SDL_AppEvent() function]
         SDL_Event event;
+        _inputEvents.clear();
         while (SDL_PollEvent(&event))
         {
             ImGui_ImplSDL3_ProcessEvent(&event);
@@ -159,9 +160,12 @@ void Motoret::Run()
             if (event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED && event.window.windowID == SDL_GetWindowID(_window))
                 _done = true;
 
+            
+
             //-------------------------------------------------
-            // Motoret: TODO: Gestionem Inputs
+            // Motoret: Gestionem Inputs
             //-------------------------------------------------
+            _inputEvents.push_back(event);
         }
 
         // [If using SDL_MAIN_USE_CALLBACKS: all code below would likely be your SDL_AppIterate() function]
@@ -246,6 +250,8 @@ void Motoret::Close()
     //-------------------------------------------------
     // Motoret: TODO: Netejar
     //-------------------------------------------------
+    for (const auto& it : _textures)
+        SDL_DestroyTexture(it.second);
 }
 
 void Motoret::AddGameObject(GameObject* gameObject)
@@ -277,8 +283,29 @@ void Motoret::DrawSprite(const SDL_Texture* texture, const SDL_FRect* rect, cons
     SDL_RenderTexture(_renderer, const_cast<SDL_Texture*>(texture), subSection, rect);
 }
 
-SDL_Texture* Motoret::LoadTesture(const char* path)
+SDL_Texture* Motoret::LoadTesture(const std::string& path)
 {
-    SDL_Texture* texture = IMG_LoadTexture(_renderer, path);
-    return texture;
+    auto textureIterator = _textures.find(path);
+    if (textureIterator == _textures.end())
+    {
+        SDL_Texture* texture = nullptr;
+        texture = IMG_LoadTexture(_renderer, path.c_str());
+        if (texture == nullptr)
+        {
+            SDL_Log("Texture load error: %s", SDL_GetError());
+        }
+        _textures.emplace(path, texture);
+    }
+
+    return _textures[path];
+}
+
+bool Motoret::CheckInput(SDL_EventType type, SDL_Keycode code) {
+    for (auto& event : _inputEvents) {
+        if (event.type == type && event.key.key == code) {
+            return true;
+        }
+    }
+
+    return false;
 }

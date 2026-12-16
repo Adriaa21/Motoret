@@ -8,6 +8,7 @@
 #include <SDL3_image/SDL_image.h>
 
 #include <vector>
+#include <map>
 #include "gameobject.h"
 
 namespace motoret
@@ -19,6 +20,9 @@ namespace motoret
 		std::vector<GameObject*> _gameObjects, _gameObjectsToAdd, _gameObjectsToRemove;
 		bool _done;
 		float _deltaTime;
+
+		std::map<std::string, SDL_Texture*> _textures;
+		std::vector<SDL_Event> _inputEvents;
 
 		//SDL3
 		SDL_Window* _window;
@@ -45,10 +49,13 @@ namespace motoret
 
 		void AddGameObject(GameObject* gameObject);
 		GameObject* RemoveGameObject(GameObject* gameObject);
-		SDL_Texture* LoadTesture(const char* path);
+		SDL_Texture* LoadTesture(const std::string& path);
 
 		//GFX
 		void DrawFilledRectangle(const SDL_Color& color, const SDL_FRect* rect);
 		void DrawSprite(const SDL_Texture* texture, const SDL_FRect* rect, const SDL_FRect* subSection = nullptr);
+
+		//input
+		bool CheckInput(SDL_EventType type, SDL_Keycode code);
 	};
 }

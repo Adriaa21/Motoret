@@ -14,6 +14,7 @@ namespace exemple {
 		SDL_FRect rectangle2;
 		SDL_Color color;
 		SDL_Texture* texture;
+		bool mostrar;
 
 	public:
 		GoSpawner(std::string id, float spawnTime);
