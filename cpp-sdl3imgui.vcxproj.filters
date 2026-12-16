@@ -75,6 +75,9 @@
     <ClCompile Include="source\gameplay\GoDestructor.cpp">
       <Filter>Source Files\gameplay</Filter>
     </ClCompile>
+    <ClCompile Include="FilliedRectangle.cpp">
+      <Filter>Source Files\motor</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="thirdparty\imgui\headers\imconfig.h">

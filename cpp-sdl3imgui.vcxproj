@@ -139,6 +139,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="FilliedRectangle.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="source\gameplay\GoDestructor.cpp" />
     <ClCompile Include="source\gameplay\GoSpawner.cpp" />

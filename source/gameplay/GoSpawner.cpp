@@ -27,6 +27,7 @@ void GoSpawner::Update() {
 		currentTime = 0;
 		GoDestructor* Prueba1 = new GoDestructor("destructor", 5);
 		Motoret::GetInstance().AddGameObject(Prueba1);
+		
 	}
 
 	//Inputs
@@ -43,6 +44,24 @@ void GoSpawner::Update() {
 	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_DOWN)) {
 		rectangle.y += 100 * Motoret::GetInstance().GetDeltaTime();
 	}
+	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_LEFT)) {
+		rectangle.x -= 100 * Motoret::GetInstance().GetDeltaTime();
+	}
+	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_RIGHT)) {
+		rectangle.x += 100 * Motoret::GetInstance().GetDeltaTime();
+	}
+	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_E)) {
+		rectangle.w += 100 * Motoret::GetInstance().GetDeltaTime();
+	}
+	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_W)) {
+		rectangle.w -= 100 * Motoret::GetInstance().GetDeltaTime();
+	}
+	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_T)) {
+		rectangle.h += 100 * Motoret::GetInstance().GetDeltaTime();
+	}
+	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_R)) {
+		rectangle.h -= 100 * Motoret::GetInstance().GetDeltaTime();
+	}
 }
 
 void GoSpawner::RenderimGui() {
@@ -56,17 +75,11 @@ void GoSpawner::RenderimGui() {
 
 void GoSpawner::Render() {
 
-	//bool mostrar(false);
+
 	//motoret::Motoret::GetInstance().DrawFilledRectangle(color, &rectangle2);
 	motoret::Motoret::GetInstance().DrawSprite(texture, &rectangle2);
 
 
-	//Revisar luego
-	/*
-		if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_F)) {
-		mostrar = !mostrar;
-		}
-	*/
 	if (mostrar == true) {
 		motoret::Motoret::GetInstance().DrawFilledRectangle(color, &rectangle);
 	}
@@ -74,6 +87,9 @@ void GoSpawner::Render() {
 
 
 //Physics
+
+/*
+
 bool GoSpawner::IsCollidingWith(GameObject* other)
 {
 	return other->IsCollidingWith(rectangle);
@@ -92,3 +108,5 @@ void GoSpawner::HasCollidingWith(GameObject* other)
 {
 	SDL_Log("%s ha xocat amb %s", GetID().c_str(), other->GetID().c_str());
 }
+
+*/

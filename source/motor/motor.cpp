@@ -186,7 +186,9 @@ void Motoret::Run()
         //-------------------------------------------------
         // Motoret: Physics
         //-------------------------------------------------
-        for (int i = 0; i < _gameObjects.size(); i++)
+        //Cambiar para colliders
+        /*
+            for (int i = 0; i < _gameObjects.size(); i++)
         {
             for (int j = i+1; j < _gameObjects.size(); j++)
             {
@@ -197,6 +199,8 @@ void Motoret::Run()
                 }
             }
         }
+        */
+        
 
         //-------------------------------------------------
         // Motoret: afegir i eliminar els gameObjects pendents
