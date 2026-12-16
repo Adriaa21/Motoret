@@ -11,6 +11,5 @@ namespace exemple {
 
         void Update() override;
         void RenderimGui() override;
-        void OnRemoved() override;
     };
 }

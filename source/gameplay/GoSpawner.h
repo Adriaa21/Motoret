@@ -22,5 +22,10 @@ namespace exemple {
 		void Update() override;
 		void RenderimGui() override;
 		void Render() override;
+
+		//Physics
+		virtual bool IsCollidingWith(GameObject* other) override;
+		virtual bool IsCollidingWith(SDL_FRect& other) override;
+		virtual void HasCollidingWith(GameObject* other) override;
 	};
 }

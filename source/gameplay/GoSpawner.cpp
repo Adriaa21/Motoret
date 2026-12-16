@@ -21,18 +21,27 @@ GoSpawner::GoSpawner(std:: string id, float spawnTime)
 }
  
 void GoSpawner::Update() {
+	//Spawner
 	currentTime += Motoret::GetInstance().GetDeltaTime();
 	if (currentTime > spawnTime) {
 		currentTime = 0;
 		GoDestructor* Prueba1 = new GoDestructor("destructor", 5);
 		Motoret::GetInstance().AddGameObject(Prueba1);
 	}
+
+	//Inputs
 	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_SPACE)) {
 		GoDestructor* Prueba1 = new GoDestructor("destructor", 8);
 		Motoret::GetInstance().AddGameObject(Prueba1);
 	}
 	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_F)) {
 		mostrar = !mostrar;
+	}
+	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_UP)) {
+		rectangle.y -= 100 * Motoret::GetInstance().GetDeltaTime();
+	}
+	if (Motoret::GetInstance().CheckInput(SDL_EVENT_KEY_DOWN, SDLK_DOWN)) {
+		rectangle.y += 100 * Motoret::GetInstance().GetDeltaTime();
 	}
 }
 
@@ -48,8 +57,8 @@ void GoSpawner::RenderimGui() {
 void GoSpawner::Render() {
 
 	//bool mostrar(false);
-	motoret::Motoret::GetInstance().DrawFilledRectangle(color, &rectangle2);
-	//motoret::Motoret::GetInstance().DrawSprite(texture, &rectangle);
+	//motoret::Motoret::GetInstance().DrawFilledRectangle(color, &rectangle2);
+	motoret::Motoret::GetInstance().DrawSprite(texture, &rectangle2);
 
 
 	//Revisar luego
@@ -61,4 +70,25 @@ void GoSpawner::Render() {
 	if (mostrar == true) {
 		motoret::Motoret::GetInstance().DrawFilledRectangle(color, &rectangle);
 	}
+}
+
+
+//Physics
+bool GoSpawner::IsCollidingWith(GameObject* other)
+{
+	return other->IsCollidingWith(rectangle);
+}
+
+bool GoSpawner::IsCollidingWith(SDL_FRect& other)
+{
+	if (other.x + other.w < rectangle.x) return false;
+	if (other.x > rectangle.x + rectangle.w) return false;
+	if (other.y + other.h < rectangle.y) return false;
+	if (other.y > rectangle.y + rectangle.h) return false;
+	return true;
+}
+
+void GoSpawner::HasCollidingWith(GameObject* other)
+{
+	SDL_Log("%s ha xocat amb %s", GetID().c_str(), other->GetID().c_str());
 }

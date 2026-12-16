@@ -18,6 +18,7 @@ void GOHolaMon::Update()
 	//Aquí fem el codi per cada update.
 	//En el nostre cas, comptarem frames
 	_frames++;
+
 }
 
 void GOHolaMon::RenderimGui()
@@ -58,6 +59,12 @@ void GOHolaMon::RenderimGui()
 		
 
 	ImGui::End();
+
+	ImGui::Begin("Controles inputs");
+	ImGui::Text("olaola");
+
+	ImGui::End();
+
 
 	//deltatimee pruebs
 

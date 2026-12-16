@@ -20,7 +20,13 @@ namespace motoret
 		virtual void Render() {}
 
 		virtual void OnAdded() {}
-		virtual void OnRemoved() {}
+		virtual void OnRemoved() { delete this; }
+
 		virtual ~GameObject() = default;
+
+		//Physics
+		virtual bool IsCollidingWith(GameObject* other) { return false; }
+		virtual bool IsCollidingWith(SDL_FRect& other) { return false; }
+		virtual void HasCollidingWith(GameObject* other) { }
 	};
 }

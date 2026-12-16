@@ -176,11 +176,26 @@ void Motoret::Run()
         }
 
         //-------------------------------------------------
-        // Motoret: TODO: Update
+        // Motoret: Update
         //-------------------------------------------------
         for (auto const& gameObject : _gameObjects)
         {
             gameObject->Update();
+        }
+
+        //-------------------------------------------------
+        // Motoret: Physics
+        //-------------------------------------------------
+        for (int i = 0; i < _gameObjects.size(); i++)
+        {
+            for (int j = i+1; j < _gameObjects.size(); j++)
+            {
+                if (_gameObjects[i]->IsCollidingWith(_gameObjects[j]))
+                {
+                    _gameObjects[i]->HasCollidingWith(_gameObjects[j]);
+                    _gameObjects[j]->HasCollidingWith(_gameObjects[i]);
+                }
+            }
         }
 
         //-------------------------------------------------

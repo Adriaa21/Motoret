@@ -27,8 +27,3 @@ void GoDestructor::RenderimGui()
 	ImGui::End();
 }
 
-void GoDestructor::OnRemoved()
-{
-	delete this;
-}
-
